@@ -15,12 +15,15 @@ public class Main {
         roubles = ROUBLES_PER_YUAN*yuan;
 
         digit = yuan%10;
-        if (digit == 1 && yuan != 11) {
-            yuan_word = "юань";
-        } else if (digit >= 2 && yuan <= 4 && (yuan < 12 || yuan > 14)) {
-            yuan_word = "юаня";
+
+        if (yuan >= 11 && yuan <= 14) {
+            yuan_word = "китайских юаней";
+        } else if (digit == 1) {
+            yuan_word = "китайский юань";
+        } else if (digit >= 2 && digit <= 4) {
+            yuan_word = "китайских юаня";
         } else {
-            yuan_word = "юаней";
+            yuan_word = "китайских юаней";
         }
 
         System.out.printf("%d %s в рублях: %.2f", yuan, yuan_word, roubles);
